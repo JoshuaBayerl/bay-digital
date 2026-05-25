@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Bay Digital — Brand Guidelines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --em-300: #6EE7B7;
+      --em-500: #10B981;
+      --em-600: #059669;
+      --em-700: #047857;
+      --em-800: #065F46;
+      --black:  #0A0A0A;
+      --gray-900: #111827;
+      --gray-700: #374151;
+      --gray-500: #6B7280;
+      --gray-300: #D1D5DB;
+      --gray-100: #F3F4F6;
+      --gray-50:  #F9FAFB;
+      --white:  #FFFFFF;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      width: 1440px;
+    }
+
+    /* ─── COVER ──────────────────────────────────────── */
+    .cover {
+      background: var(--black);
+      height: 660px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 700px 500px at 15% 60%, rgba(5,150,105,.14) 0%, transparent 65%),
+        radial-gradient(ellipse 500px 350px at 85% 25%, rgba(16,185,129,.09) 0%, transparent 60%);
+    }
+    .cover-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 36px;
+    }
+    .cover-chip {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 5px; text-transform: uppercase;
+      color: var(--em-500);
+      border: 1px solid rgba(16,185,129,.35);
+      padding: 6px 18px; border-radius: 100px;
+    }
+    .cover-name {
+      font-size: 88px; font-weight: 800;
+      color: var(--white); letter-spacing: -4px; line-height: 1;
+    }
+    .cover-name span { color: var(--em-500); }
+    .cover-sub {
+      font-size: 18px; font-weight: 300;
+      color: rgba(255,255,255,.4); letter-spacing: 10px;
+      text-transform: uppercase;
+    }
+    .cover-rule {
+      width: 56px; height: 2px;
+      background: linear-gradient(90deg, var(--em-600), transparent);
+    }
+    .cover-tagline {
+      font-size: 16px; color: rgba(255,255,255,.55);
+      font-style: italic; letter-spacing: .5px;
+    }
+    .cover-version {
+      font-size: 11px; color: rgba(255,255,255,.25);
+      letter-spacing: 3px;
+    }
+
+    /* ─── SECTION SHELL ──────────────────────────────── */
+    .sec { padding: 96px 120px; }
+    .sec-alt { background: var(--gray-50); }
+    .sec-dark { background: var(--gray-900); }
+
+    .sec-eyebrow {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 5px; text-transform: uppercase;
+      color: var(--em-600); margin-bottom: 10px;
+    }
+    .sec-dark .sec-eyebrow { color: var(--em-500); }
+
+    .sec-heading {
+      font-size: 42px; font-weight: 800;
+      letter-spacing: -2px; line-height: 1;
+      margin-bottom: 16px;
+    }
+    .sec-dark .sec-heading { color: var(--white); }
+
+    .sec-desc {
+      font-size: 15px; color: var(--gray-500);
+      line-height: 1.75; max-width: 520px;
+    }
+    .sec-dark .sec-desc { color: rgba(255,255,255,.4); }
+
+    .sec-header { margin-bottom: 64px; }
+
+    /* ─── LOGO GRID ──────────────────────────────────── */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 20px;
+    }
+    .logo-card {
+      border-radius: 16px;
+      padding: 48px 32px 28px;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 20px;
+    }
+    .logo-card-label {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+    }
+    .lc-white  { background: #fff; border: 1px solid var(--gray-100); }
+    .lc-dark   { background: #0A0A0A; }
+    .lc-emerald{ background: var(--em-600); }
+    .lc-gray   { background: var(--gray-100); }
+    .lc-white  .logo-card-label { color: var(--gray-400, #9CA3AF); }
+    .lc-dark   .logo-card-label { color: rgba(255,255,255,.3); }
+    .lc-emerald .logo-card-label { color: rgba(255,255,255,.6); }
+    .lc-gray   .logo-card-label { color: var(--gray-500); }
+
+    /* ─── COLOR SYSTEM ───────────────────────────────── */
+    .color-section-title {
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gray-500); margin-bottom: 20px; margin-top: 48px;
+    }
+    .color-section-title:first-child { margin-top: 0; }
+
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .colors-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .swatch { border-radius: 12px; overflow: hidden; }
+    .swatch-block { height: 100px; }
+    .swatch-info {
+      padding: 14px 16px;
+      background: white;
+      border: 1px solid var(--gray-100);
+      border-top: none;
+    }
+    .swatch-name {
+      font-size: 13px; font-weight: 600;
+      margin-bottom: 3px; color: var(--black);
+    }
+    .swatch-hex {
+      font-size: 11px; font-family: 'SF Mono','Fira Code',monospace;
+      color: var(--gray-500);
+    }
+    .swatch-use {
+      font-size: 10px; color: var(--gray-300);
+      margin-top: 4px;
+    }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────── */
+    .type-scale { display: flex; flex-direction: column; gap: 0; }
+    .type-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-meta-label {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--em-600); margin-bottom: 6px;
+    }
+    .type-meta-spec {
+      font-size: 11px; color: var(--gray-500); line-height: 1.8;
+    }
+
+    .weights-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid var(--gray-100);
+    }
+    .weight-item { display: flex; flex-direction: column; gap: 8px; }
+    .weight-sample {
+      font-size: 44px; line-height: 1; color: var(--black);
+    }
+    .weight-name {
+      font-size: 12px; font-weight: 500; color: var(--gray-500);
+    }
+    .weight-num {
+      font-size: 10px; color: var(--gray-300);
+    }
+
+    /* ─── RULES ──────────────────────────────────────── */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .rule-card { border-radius: 12px; overflow: hidden; }
+    .rule-head {
+      padding: 11px 20px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+    }
+    .rule-head-do   { background: #DCFCE7; color: #15803D; }
+    .rule-head-dont { background: #FEE2E2; color: #DC2626; }
+    .rule-body {
+      background: var(--gray-50);
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .rule-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 14px; color: var(--gray-700); line-height: 1.55;
+    }
+    .ri-icon {
+      width: 20px; height: 20px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800;
+    }
+    .ri-do   { background: #DCFCE7; color: #15803D; }
+    .ri-dont { background: #FEE2E2; color: #DC2626; }
+
+    /* ─── SPACING DEMO ───────────────────────────────── */
+    .clearspace-wrap {
+      display: flex; align-items: center; justify-content: center;
+      padding: 60px; background: white;
+      border: 1px solid var(--gray-100); border-radius: 16px;
+    }
+    .clearspace-inner {
+      position: relative; display: inline-block;
+    }
+    .cs-guide-top, .cs-guide-bottom {
+      position: absolute; left: -40px; right: -40px;
+      height: 1px; background: rgba(239,68,68,.4);
+      display: flex; align-items: center;
+    }
+    .cs-guide-top  { top: -40px; }
+    .cs-guide-bottom { bottom: -40px; }
+    .cs-guide-left, .cs-guide-right {
+      position: absolute; top: -40px; bottom: -40px;
+      width: 1px; background: rgba(239,68,68,.4);
+    }
+    .cs-guide-left  { left: -40px; }
+    .cs-guide-right { right: -40px; }
+    .cs-label {
+      position: absolute; font-size: 10px; font-weight: 600;
+      color: rgba(239,68,68,.7); letter-spacing: 2px;
+    }
+    .cs-label-top    { top: -58px; left: 50%; transform: translateX(-50%); }
+    .cs-label-bottom { bottom: -58px; left: 50%; transform: translateX(-50%); }
+    .cs-label-left   { left: -38px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+    .cs-label-right  { right: -38px; top: 50%; transform: translateY(-50%) rotate(90deg); }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    .footer {
+      background: var(--black);
+      padding: 52px 120px;
+      display: flex; align-items: center;
+      justify-content: space-between;
+    }
+    .footer-right {
+      text-align: right;
+      font-size: 12px;
+      color: rgba(255,255,255,.25);
+      line-height: 1.8;
+    }
+    .footer-right span { color: var(--em-600); }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     COVER
+════════════════════════════════════════ -->
+<section class="cover">
+  <div class="cover-inner">
+    <div class="cover-chip">Markenhandbuch</div>
+
+    <!-- Large reversed logo -->
+    <svg viewBox="0 0 420 120" width="420" height="120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#10B981"/>
+          <stop offset="100%" stop-color="#047857"/>
+        </linearGradient>
+        <clipPath id="cc">
+          <rect x="0" y="4" width="112" height="112" rx="24"/>
+        </clipPath>
+      </defs>
+      <rect x="0" y="4" width="112" height="112" rx="24" fill="url(#cg)"/>
+      <path d="M0,76 C14,76 14,58 28,58 C42,58 42,76 56,76 C70,76 70,58 84,58 C98,58 98,76 112,76 L112,116 L0,116 Z"
+            fill="#047857" fill-opacity="0.55" clip-path="url(#cc)"/>
+      <circle cx="23" cy="42" r="6.5" fill="white"/>
+      <circle cx="56" cy="32" r="6.5" fill="white"/>
+      <circle cx="89" cy="42" r="6.5" fill="white"/>
+      <line x1="29.2" y1="40.4" x2="49.8" y2="33.6" stroke="white" stroke-width="2.5" stroke-opacity="0.5"/>
+      <line x1="62.2" y1="33.6" x2="82.8" y2="40.4" stroke="white" stroke-width="2.5" stroke-opacity="0.5"/>
+      <!-- Wordmark -->
+      <text x="136" y="68"
+            font-family="'Inter','Segoe UI',system-ui,sans-serif"
+            font-weight="800" font-size="52" fill="#FFFFFF" letter-spacing="-2">Bay</text>
+      <text x="138" y="96"
+            font-family="'Inter','Segoe UI',system-ui,sans-serif"
+            font-weight="300" font-size="19" fill="#10B981" letter-spacing="11">DIGITAL</text>
+    </svg>
+
+    <div class="cover-rule"></div>
+    <div class="cover-tagline">Digital. Durchdacht. Erfolgreich.</div>
+    <div class="cover-version">VERSION 1.0 &nbsp;·&nbsp; 2025</div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     01 — DAS LOGO
+════════════════════════════════════════ -->
+<section class="sec">
+  <div class="sec-header">
+    <div class="sec-eyebrow">01 — Das Logo</div>
+    <div class="sec-heading">Das Markenzeichen</div>
+    <div class="sec-desc">Das Bay Digital Logo besteht aus dem Icon-Mark und dem Wortmarken-Schriftzug. Beide Elemente bilden eine Einheit und dürfen nur in den definierten Varianten verwendet werden.</div>
+  </div>
+
+  <div class="logo-grid">
+
+    <!-- Primary: white bg -->
+    <div class="logo-card lc-white">
+      <svg viewBox="0 0 260 82" width="220" height="70" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#10B981"/>
+            <stop offset="100%" stop-color="#047857"/>
+          </linearGradient>
+          <clipPath id="lc1"><rect x="0" y="1" width="80" height="80" rx="18"/></clipPath>
+        </defs>
+        <rect x="0" y="1" width="80" height="80" rx="18" fill="url(#lg1)"/>
+        <path d="M0,54 C10,54 10,42 20,42 C30,42 30,54 40,54 C50,54 50,42 60,42 C70,42 70,54 80,54 L80,81 L0,81 Z"
+              fill="#047857" fill-opacity="0.55" clip-path="url(#lc1)"/>
+        <circle cx="17" cy="30" r="4.5" fill="white"/>
+        <circle cx="40" cy="23" r="4.5" fill="white"/>
+        <circle cx="63" cy="30" r="4.5" fill="white"/>
+        <line x1="21.3" y1="28.8" x2="35.7" y2="24.2" stroke="white" stroke-width="1.8" stroke-opacity="0.5"/>
+        <line x1="44.3" y1="24.2" x2="58.7" y2="28.8" stroke="white" stroke-width="1.8" stroke-opacity="0.5"/>
+        <text x="96" y="47" font-family="'Inter','Segoe UI',sans-serif" font-weight="800" font-size="34" fill="#0A0A0A" letter-spacing="-1.2">Bay</text>
+        <text x="97" y="68" font-family="'Inter','Segoe UI',sans-serif" font-weight="300" font-size="13.5" fill="#059669" letter-spacing="8">DIGITAL</text>
+      </svg>
+      <div class="logo-card-label">Primär · Heller Hintergrund</div>
+    </div>
+
+    <!-- Reversed: dark bg -->
+    <div class="logo-card lc-dark">
+      <svg viewBox="0 0 260 82" width="220" height="70" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#10B981"/>
+            <stop offset="100%" stop-color="#047857"/>
+          </linearGradient>
+          <clipPath id="lc2"><rect x="0" y="1" width="80" height="80" rx="18"/></clipPath>
+        </defs>
+        <rect x="0" y="1" width="80" height="80" rx="18" fill="url(#lg2)"/>
+        <path d="M0,54 C10,54 10,42 20,42 C30,42 30,54 40,54 C50,54 50,42 60,42 C70,42 70,54 80,54 L80,81 L0,81 Z"
+              fill="#047857" fill-opacity="0.55" clip-path="url(#lc2)"/>
+        <circle cx="17" cy="30" r="4.5" fill="white"/>
+        <circle cx="40" cy="23" r="4.5" fill="white"/>
+        <circle cx="63" cy="30" r="4.5" fill="white"/>
+        <line x1="21.3" y1="28.8" x2="35.7" y2="24.2" stroke="white" stroke-width="1.8" stroke-opacity="0.5"/>
+        <line x1="44.3" y1="24.2" x2="58.7" y2="28.8" stroke="white" stroke-width="1.8" stroke-opacity="0.5"/>
+        <text x="96" y="47" font-family="'Inter','Segoe UI',sans-serif" font-weight="800" font-size="34" fill="#FFFFFF" letter-spacing="-1.2">Bay</text>
+        <text x="97" y="68" font-family="'Inter','Segoe UI',sans-serif" font-weight="300" font-size="13.5" fill="#10B981" letter-spacing="8">DIGITAL</text>
+      </svg>
+      <div class="logo-card-label">Reversed · Dunkler Hintergrund</div>
+    </div>
+
+    <!-- On emerald -->
+    <div class="logo-card lc-emerald">
+      <svg viewBox="0 0 260 82" width="220" height="70" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.25)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0.1)"/>
+          </linearGradient>
+          <clipPath id="lc3"><rect x="0" y="1" width="80" height="80" rx="18"/></clipPath>
+        </defs>
+        <rect x="0" y="1" width="80" height="80" rx="18" fill="url(#lg3)"/>
+        <path d="M0,54 C10,54 10,42 20,42 C30,42 30,54 40,54 C50,54 50,42 60,42 C70,42 70,54 80,54 L80,81 L0,81 Z"
+              fill="rgba(0,0,0,0.15)" clip-path="url(#lc3)"/>
+        <circle cx="17" cy="30" r="4.5" fill="white" fill-opacity="0.8"/>
+        <circle cx="40" cy="23" r="4.5" fill="white" fill-opacity="0.8"/>
+        <circle cx="63" cy="30" r="4.5" fill="white" fill-opacity="0.8"/>
+        <line x1="21.3" y1="28.8" x2="35.7" y2="24.2" stroke="white" stroke-width="1.8" stroke-opacity="0.4"/>
+        <line x1="44.3" y1="24.2" x2="58.7" y2="28.8" stroke="white" stroke-width="1.8" stroke-opacity="0.4"/>
+        <text x="96" y="47" font-family="'Inter','Segoe UI',sans-serif" font-weight="800" font-size="34" fill="#FFFFFF" letter-spacing="-1.2">Bay</text>
+        <text x="97" y="68" font-family="'Inter','Segoe UI',sans-serif" font-weight="300" font-size="13.5" fill="rgba(255,255,255,0.75)" letter-spacing="8">DIGITAL</text>
+      </svg>
+      <div class="logo-card-label">Auf Markenfarbe</div>
+    </div>
+
+    <!-- Icon only -->
+    <div class="logo-card lc-gray">
+      <svg viewBox="0 0 80 80" width="80" height="80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg4" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#10B981"/>
+            <stop offset="100%" stop-color="#047857"/>
+          </linearGradient>
+          <clipPath id="lc4"><rect width="80" height="80" rx="18"/></clipPath>
+        </defs>
+        <rect width="80" height="80" rx="18" fill="url(#lg4)"/>
+        <path d="M0,53 C10,53 10,41 20,41 C30,41 30,53 40,53 C50,53 50,41 60,41 C70,41 70,53 80,53 L80,80 L0,80 Z"
+              fill="#047857" fill-opacity="0.55" clip-path="url(#lc4)"/>
+        <circle cx="17" cy="29" r="4.5" fill="white"/>
+        <circle cx="40" cy="22" r="4.5" fill="white"/>
+        <circle cx="63" cy="29" r="4.5" fill="white"/>
+        <line x1="21.3" y1="27.8" x2="35.7" y2="23.2" stroke="white" stroke-width="1.8" stroke-opacity="0.5"/>
+        <line x1="44.3" y1="23.2" x2="58.7" y2="27.8" stroke="white" stroke-width="1.8" stroke-opacity="0.5"/>
+      </svg>
+      <div class="logo-card-label">Icon-Mark · Standalone</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     02 — FARBEN
+════════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="sec-header">
+    <div class="sec-eyebrow">02 — Farbsystem</div>
+    <div class="sec-heading">Farben</div>
+    <div class="sec-desc">Das Emerald-Grün steht für Wachstum, Verlässlichkeit und digitale Präzision. Die Neutraltöne schaffen Klarheit und Raum.</div>
+  </div>
+
+  <div class="color-section-title">Primärpalette</div>
+  <div class="colors-grid-3" style="max-width:780px;">
+    <div class="swatch">
+      <div class="swatch-block" style="background:#10B981;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Emerald 500</div>
+        <div class="swatch-hex">#10B981</div>
+        <div class="swatch-use">Highlights · Hover States</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#059669; border: 3px solid #047857;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Emerald 600 · PRIMARY</div>
+        <div class="swatch-hex">#059669</div>
+        <div class="swatch-use">Hauptfarbe · CTAs · Links</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#047857;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Emerald 700</div>
+        <div class="swatch-hex">#047857</div>
+        <div class="swatch-use">Active States · Icon-Gradient</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="color-section-title" style="margin-top:48px;">Neutralpalette</div>
+  <div class="colors-grid">
+    <div class="swatch">
+      <div class="swatch-block" style="background:#0A0A0A;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Schwarz</div>
+        <div class="swatch-hex">#0A0A0A</div>
+        <div class="swatch-use">Primärtext · Icon</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#374151;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Gray 700</div>
+        <div class="swatch-hex">#374151</div>
+        <div class="swatch-use">Sekundärtext</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#6B7280;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Gray 500</div>
+        <div class="swatch-hex">#6B7280</div>
+        <div class="swatch-use">Beschriftungen · Subtext</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#F3F4F6; border:1px solid #e5e7eb;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Gray 100</div>
+        <div class="swatch-hex">#F3F4F6</div>
+        <div class="swatch-use">Sektions-BG · Trennlinien</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-block" style="background:#FFFFFF; border:1px solid #e5e7eb;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Weiß</div>
+        <div class="swatch-hex">#FFFFFF</div>
+        <div class="swatch-use">Hintergrund · Karten</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     03 — TYPOGRAFIE
+════════════════════════════════════════ -->
+<section class="sec">
+  <div class="sec-header">
+    <div class="sec-eyebrow">03 — Typografie</div>
+    <div class="sec-heading">Schrift</div>
+    <div class="sec-desc">Inter ist die Hausschrift von Bay Digital — präzise, modern und in jedem Medium lesbar. Die verschiedenen Gewichtungen schaffen eine klare visuelle Hierarchie.</div>
+  </div>
+
+  <div class="type-scale">
+    <div class="type-row">
+      <div>
+        <div class="type-meta-label">Display</div>
+        <div class="type-meta-spec">Inter · 800<br>72px · −3px tracking<br>Lh: 1.0</div>
+      </div>
+      <div style="font-size:72px;font-weight:800;letter-spacing:-3px;line-height:1;color:#0A0A0A;">Wachstum.</div>
+    </div>
+    <div class="type-row">
+      <div>
+        <div class="type-meta-label">Heading 1</div>
+        <div class="type-meta-spec">Inter · 800<br>48px · −2px tracking<br>Lh: 1.1</div>
+      </div>
+      <div style="font-size:48px;font-weight:800;letter-spacing:-2px;line-height:1.1;color:#0A0A0A;">Ihre Website.<br>Unser Handwerk.</div>
+    </div>
+    <div class="type-row">
+      <div>
+        <div class="type-meta-label">Heading 2</div>
+        <div class="type-meta-spec">Inter · 700<br>32px · −1px tracking<br>Lh: 1.2</div>
+      </div>
+      <div style="font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1.2;color:#0A0A0A;">SEO, Design & Conversion — alles aus einer Hand.</div>
+    </div>
+    <div class="type-row">
+      <div>
+        <div class="type-meta-label">Body Large</div>
+        <div class="type-meta-spec">Inter · 400<br>18px · 0 tracking<br>Lh: 1.7</div>
+      </div>
+      <div style="font-size:18px;font-weight:400;line-height:1.7;color:#374151;max-width:640px;">Wir entwickeln digitale Lösungen, die nicht nur gut aussehen, sondern messbar performen. Von der Strategie bis zur Umsetzung begleiten wir Sie durch den gesamten Prozess.</div>
+    </div>
+    <div class="type-row">
+      <div>
+        <div class="type-meta-label">Body</div>
+        <div class="type-meta-spec">Inter · 400<br>16px · 0 tracking<br>Lh: 1.75</div>
+      </div>
+      <div style="font-size:16px;font-weight:400;line-height:1.75;color:#6B7280;max-width:640px;">Webdesign, SEO-Tracking, Social Media Marketing und rechtssichere Texte — Bay Digital vereint alle digitalen Disziplinen unter einem Dach.</div>
+    </div>
+    <div class="type-row">
+      <div>
+        <div class="type-meta-label">Label / Tag</div>
+        <div class="type-meta-spec">Inter · 600<br>11px · +4px tracking<br>Uppercase</div>
+      </div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#059669;">Webdesign &nbsp;·&nbsp; SEO &nbsp;·&nbsp; Conversion &nbsp;·&nbsp; Social Media</div>
+    </div>
+  </div>
+
+  <!-- Font weight scale -->
+  <div class="weights-row">
+    <div class="weight-item">
+      <div class="weight-sample" style="font-weight:300;">Aa</div>
+      <div class="weight-name">Light</div>
+      <div class="weight-num">300</div>
+    </div>
+    <div class="weight-item">
+      <div class="weight-sample" style="font-weight:400;">Aa</div>
+      <div class="weight-name">Regular</div>
+      <div class="weight-num">400</div>
+    </div>
+    <div class="weight-item">
+      <div class="weight-sample" style="font-weight:500;">Aa</div>
+      <div class="weight-name">Medium</div>
+      <div class="weight-num">500</div>
+    </div>
+    <div class="weight-item">
+      <div class="weight-sample" style="font-weight:600;">Aa</div>
+      <div class="weight-name">SemiBold</div>
+      <div class="weight-num">600</div>
+    </div>
+    <div class="weight-item">
+      <div class="weight-sample" style="font-weight:700;">Aa</div>
+      <div class="weight-name">Bold</div>
+      <div class="weight-num">700</div>
+    </div>
+    <div class="weight-item">
+      <div class="weight-sample" style="font-weight:800;color:#059669;">Aa</div>
+      <div class="weight-name">ExtraBold</div>
+      <div class="weight-num">800 · Primary</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     04 — GESTALTUNGSREGELN
+════════════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="sec-header">
+    <div class="sec-eyebrow">04 — Gestaltungsregeln</div>
+    <div class="sec-heading">Schutzzone & Regeln</div>
+    <div class="sec-desc">Der Schutzbereich um das Logo entspricht der Höhe des Icon-Mark „x". Innerhalb dieser Zone dürfen keine anderen Elemente platziert werden.</div>
+  </div>
+
+  <!-- Clear space demo -->
+  <div class="clearspace-wrap" style="margin-bottom:64px;">
+    <div class="clearspace-inner">
+      <div class="cs-guide-top"></div>
+      <div class="cs-guide-bottom"></div>
+      <div class="cs-guide-left"></div>
+      <div class="cs-guide-right"></div>
+      <span class="cs-label cs-label-top">x</span>
+      <span class="cs-label cs-label-bottom">x</span>
+      <span class="cs-label cs-label-left">x</span>
+      <span class="cs-label cs-label-right">x</span>
+      <svg viewBox="0 0 260 82" width="260" height="82" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lgs" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#10B981"/>
+            <stop offset="100%" stop-color="#047857"/>
+          </linearGradient>
+          <clipPath id="lcs"><rect x="0" y="1" width="80" height="80" rx="18"/></clipPath>
+        </defs>
+        <rect x="0" y="1" width="80" height="80" rx="18" fill="url(#lgs)"/>
+        <path d="M0,54 C10,54 10,42 20,42 C30,42 30,54 40,54 C50,54 50,42 60,42 C70,42 70,54 80,54 L80,81 L0,81 Z"
+              fill="#047857" fill-opacity="0.55" clip-path="url(#lcs)"/>
+        <circle cx="17" cy="30" r="4.5" fill="white"/>
+        <circle cx="40" cy="23" r="4.5" fill="white"/>
+        <circle cx="63" cy="30" r="4.5" fill="white"/>
+        <line x1="21.3" y1="28.8" x2="35.7" y2="24.2" stroke="white" stroke-width="1.8" stroke-opacity="0.5"/>
+        <line x1="44.3" y1="24.2" x2="58.7" y2="28.8" stroke="white" stroke-width="1.8" stroke-opacity="0.5"/>
+        <text x="96" y="47" font-family="'Inter','Segoe UI',sans-serif" font-weight="800" font-size="34" fill="#0A0A0A" letter-spacing="-1.2">Bay</text>
+        <text x="97" y="68" font-family="'Inter','Segoe UI',sans-serif" font-weight="300" font-size="13.5" fill="#059669" letter-spacing="8">DIGITAL</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Dos and Don'ts -->
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-head rule-head-do">✓ &nbsp; Richtige Verwendung</div>
+      <div class="rule-body">
+        <div class="rule-item">
+          <div class="ri-icon ri-do">✓</div>
+          <span>Logo immer in den definierten Farbvarianten verwenden (primär, reversed, auf Markenfarbe)</span>
+        </div>
+        <div class="rule-item">
+          <div class="ri-icon ri-do">✓</div>
+          <span>Schutzzone rund ums Logo stets einhalten</span>
+        </div>
+        <div class="rule-item">
+          <div class="ri-icon ri-do">✓</div>
+          <span>Icon-Mark solo nur als Favicon, App-Icon oder Social-Media-Profilbild verwenden</span>
+        </div>
+        <div class="rule-item">
+          <div class="ri-icon ri-do">✓</div>
+          <span>Proportionen beim Skalieren immer beibehalten (Aspect Ratio locked)</span>
+        </div>
+        <div class="rule-item">
+          <div class="ri-icon ri-do">✓</div>
+          <span>Auf komplexen Hintergründen eine einfarbige Fläche als Logo-Hintergrund verwenden</span>
+        </div>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-head rule-head-dont">✕ &nbsp; Verbotene Verwendung</div>
+      <div class="rule-body">
+        <div class="rule-item">
+          <div class="ri-icon ri-dont">✕</div>
+          <span>Logo nicht verzerren, strecken oder in der Proportion verändern</span>
+        </div>
+        <div class="rule-item">
+          <div class="ri-icon ri-dont">✕</div>
+          <span>Keine fremden Farben auf das Logo-Icon anwenden</span>
+        </div>
+        <div class="rule-item">
+          <div class="ri-icon ri-dont">✕</div>
+          <span>Logo nicht auf bunten, fotoreichen oder kontrastarmen Hintergründen platzieren</span>
+        </div>
+        <div class="rule-item">
+          <div class="ri-icon ri-dont">✕</div>
+          <span>Icon-Mark und Wortmarke nicht trennen oder einzeln neu kombinieren</span>
+        </div>
+        <div class="rule-item">
+          <div class="ri-icon ri-dont">✕</div>
+          <span>Schatten, Verläufe oder Effekte von außen auf das Gesamtlogo legen</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     05 — BRAND VOICE
+════════════════════════════════════════ -->
+<section class="sec sec-dark">
+  <div class="sec-header" style="margin-bottom:56px;">
+    <div class="sec-eyebrow">05 — Markensprache</div>
+    <div class="sec-heading" style="color:#fff;">Wie wir sprechen.</div>
+    <div class="sec-desc">Bay Digital kommuniziert klar, kompetent und auf Augenhöhe. Kein Fachjargon ohne Erklärung, keine leeren Versprechen — nur konkrete Mehrwerte.</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px;">
+    <div style="border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:32px;">
+      <div style="font-size:28px;font-weight:800;color:#10B981;margin-bottom:12px;">Klar</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.65;">Wir erklären Komplexes einfach. Kein unnötiger Fachjargon — klare Aussagen, klare Ergebnisse.</div>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:32px;">
+      <div style="font-size:28px;font-weight:800;color:#10B981;margin-bottom:12px;">Kompetent</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.65;">Fundiertes Wissen in Webdesign, SEO, Recht und Marketing — wir kennen unser Handwerk.</div>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:32px;">
+      <div style="font-size:28px;font-weight:800;color:#10B981;margin-bottom:12px;">Verbindlich</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.65;">Wir halten, was wir versprechen. Deadlines, Qualität und Kommunikation — verlässlich.</div>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:32px;">
+      <div style="font-size:28px;font-weight:800;color:#10B981;margin-bottom:12px;">Messbar</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.65;">Erfolg ist keine Meinung. Wir liefern Zahlen: Rankings, Conversions, Reichweite.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="footer">
+  <svg viewBox="0 0 200 56" width="200" height="56" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="fgl" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#10B981"/>
+        <stop offset="100%" stop-color="#047857"/>
+      </linearGradient>
+      <clipPath id="fclip"><rect x="0" y="1" width="54" height="54" rx="12"/></clipPath>
+    </defs>
+    <rect x="0" y="1" width="54" height="54" rx="12" fill="url(#fgl)"/>
+    <path d="M0,37 C6.8,37 6.8,28 13.5,28 C20.3,28 20.3,37 27,37 C33.8,37 33.8,28 40.5,28 C47.3,28 47.3,37 54,37 L54,55 L0,55 Z"
+          fill="#047857" fill-opacity="0.55" clip-path="url(#fclip)"/>
+    <circle cx="11" cy="20" r="3" fill="white"/>
+    <circle cx="27" cy="15" r="3" fill="white"/>
+    <circle cx="43" cy="20" r="3" fill="white"/>
+    <line x1="14" y1="19" x2="24" y2="16" stroke="white" stroke-width="1.2" stroke-opacity="0.5"/>
+    <line x1="30" y1="16" x2="40" y2="19" stroke="white" stroke-width="1.2" stroke-opacity="0.5"/>
+    <text x="62" y="32" font-family="'Inter','Segoe UI',sans-serif" font-weight="800" font-size="22" fill="#FFFFFF" letter-spacing="-0.8">Bay</text>
+    <text x="63" y="46" font-family="'Inter','Segoe UI',sans-serif" font-weight="300" font-size="9" fill="#10B981" letter-spacing="5.2">DIGITAL</text>
+  </svg>
+  <div class="footer-right">
+    Brand Guidelines · <span>Version 1.0</span><br>
+    © 2025 Bay Digital · Alle Rechte vorbehalten<br>
+    Streng vertraulich — nur für interne und autorisierte Nutzung
+  </div>
+</footer>
+
+</body>
+</html>
